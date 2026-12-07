@@ -1,4 +1,4 @@
-name: Campus Service CI
+name: Campus Service CI/CD Lab
 on:
   push:
     branches: [main]
@@ -49,11 +49,14 @@ jobs:
           context: .
           tags: campus-service:ci
           load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
       - name: Container smoke test
         shell: bash
         run: |
           docker run -d --rm --name campus-service -p 3000:3000 campus-service:ci
           trap 'docker stop campus-service >/dev/null 2>&1 || true' EXIT
+          test "$(docker exec campus-service id -u)" != "0"
           for attempt in {1..20}; do
             if curl --fail http://127.0.0.1:3000/health; then exit 0; fi
             sleep 1
@@ -66,7 +69,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Build isolated test image
-        run: docker build -t campus-service:ci .
+        uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          tags: campus-service:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
       - name: Start isolated application container
         run: docker run -d --rm --name campus-load -p 3000:3000 campus-service:ci
       - name: Wait for health endpoint

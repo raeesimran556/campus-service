@@ -1,7 +1,7 @@
 name: Publish Container
 on:
   workflow_run:
-    workflows: [Campus Service CI]
+    workflows: [Campus Service CI/CD Lab]
     types: [completed]
 permissions:
   contents: read
@@ -30,6 +30,8 @@ jobs:
         with:
           context: .
           push: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
           tags: |
             ghcr.io/raeesimran556/campus-service:latest
             ghcr.io/raeesimran556/campus-service:${{ github.event.workflow_run.head_sha }}
