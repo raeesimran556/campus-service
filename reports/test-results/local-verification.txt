@@ -1,21 +1,36 @@
+LOCAL VERIFICATION — 7 December 2026
+
 Environment: Windows, Node v24.19.0
+
 Command: npm ci
-Result: PASS; lockfile was installed and npm audit reported 0 known dependency vulnerabilities (no runtime dependencies declared).
+Result: PASS; lockfile installed. The application declares no runtime dependencies.
+
+Command: npm audit
+Result: PASS; 0 known dependency vulnerabilities.
 
 Command: npm run lint
-Result: PASS (node --check app.js and app.test.js)
+Result: PASS; app.js and app.test.js syntax checks.
 
 Command: npm run test:coverage
-Result: PASS, 4 tests passed, 0 failed
-Coverage: app.js lines 92.86%, branches 93.33%, functions 85.71%
-Configured line threshold: 80%
+Result: PASS; 4 top-level tests passed, 0 failed.
+Coverage: app.js lines 92.86%, branches 93.33%, functions 85.71%.
+Configured line threshold: 80%.
 
-Note: Initial discovery also picked up k6 ES module scripts as Node tests. The npm scripts were corrected to explicitly run app.test.js; the final command above is the passing result.
+Application smoke check: PASS; npm start served /, /health, /api/services,
+and /api/services/library. See local-api-smoke.txt.
 
-Application smoke test: PASS; `npm start` served `/`, `/health`, `/api/services`, and `/api/services/library`. Output: `local-api-smoke.txt`.
-Mutation check: PASS; temporary `getService` mutation was detected by two failing tests. Output: `mutation-test.txt`.
-Credential pattern scan: no common GitHub token/AWS key/private-key header shapes found in readable files or available Git history. This is not a full secret-scanner audit.
+Mutation check: PASS; a temporary getService mutation was detected by two tests.
+The original implementation was restored. See mutation-test.txt.
 
-Docker daemon: unavailable (Docker CLI could not connect to Docker Desktop Linux engine).
-k6 CLI: not installed.
-GitHub Actions run for this new branch: not created; branch push/PR pending.
+k6 v2.4.0: installed from the official Grafana release and checksum verified.
+Local baseline, stress, spike, and soak profiles passed on the native Node server.
+The local Docker Desktop Linux engine was unavailable, so these were not Docker runs.
+See reports/performance-results/local-load-test-2026-12-07.md.
+
+GitHub Actions evidence: the PR matrix, Docker build/non-root smoke, isolated k6,
+GHCR publish, deployment simulation, and rollback simulation passed in their
+linked run records. Local Docker CLI inspection was unavailable.
+
+Credential scan: no common GitHub token prefixes, AWS key prefix, or private-key
+headers found in readable local files and available local Git history. This is
+a targeted pattern scan, not a comprehensive secret-scanner audit.

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#42627d"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #15324b; }
+      .subtitle { font: 400 18px Arial, sans-serif; fill: #526778; }
+      .head { font: 700 22px Arial, sans-serif; fill: #15324b; }
+      .body { font: 400 17px Arial, sans-serif; fill: #263d50; }
+      .note { font: 400 15px Arial, sans-serif; fill: #526778; }
+      .box { fill: #f3f8fc; stroke: #3a7098; stroke-width: 3; rx: 18; }
+      .green { fill: #eff9f3; stroke: #378260; stroke-width: 3; rx: 18; }
+      .amber { fill: #fff7e8; stroke: #b87920; stroke-width: 3; rx: 18; }
+      .line { fill: none; stroke: #42627d; stroke-width: 4; marker-end: url(#arrow); }
+      .lineGreen { fill: none; stroke: #378260; stroke-width: 4; marker-end: url(#arrow); }
+      .lineAmber { fill: none; stroke: #b87920; stroke-width: 4; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1600" height="920" fill="#ffffff"/>
+  <text x="800" y="62" text-anchor="middle" class="title">Campus Service CI/CD Pipeline</text>
+  <text x="800" y="96" text-anchor="middle" class="subtitle">Verified application flow and isolated deployment / recovery simulations</text>
+
+  <rect x="45" y="165" width="255" height="132" class="box"/>
+  <text x="172" y="207" text-anchor="middle" class="head">Triggers</text>
+  <text x="172" y="244" text-anchor="middle" class="body">Pull request to main</text>
+  <text x="172" y="272" text-anchor="middle" class="body">Trusted push to main</text>
+
+  <rect x="365" y="165" width="255" height="132" class="box"/>
+  <text x="492" y="207" text-anchor="middle" class="head">CI Matrix</text>
+  <text x="492" y="244" text-anchor="middle" class="body">Node 22 / 24</text>
+  <text x="492" y="272" text-anchor="middle" class="body">Lint, tests, coverage</text>
+
+  <rect x="685" y="165" width="255" height="132" class="box"/>
+  <text x="812" y="207" text-anchor="middle" class="head">Docker Build</text>
+  <text x="812" y="244" text-anchor="middle" class="body">BuildKit cache</text>
+  <text x="812" y="272" text-anchor="middle" class="body">Non-root + health check</text>
+
+  <rect x="1005" y="165" width="255" height="132" class="box"/>
+  <text x="1132" y="207" text-anchor="middle" class="head">Load Check</text>
+  <text x="1132" y="244" text-anchor="middle" class="body">k6 on isolated container</text>
+  <text x="1132" y="272" text-anchor="middle" class="body">P95 &lt; 500 ms, errors &lt; 1%</text>
+
+  <rect x="1325" y="165" width="230" height="132" class="green"/>
+  <text x="1440" y="207" text-anchor="middle" class="head">Publish</text>
+  <text x="1440" y="244" text-anchor="middle" class="body">Trusted main only</text>
+  <text x="1440" y="272" text-anchor="middle" class="body">GHCR: latest + full SHA</text>
+
+  <path d="M300 231 H365" class="line"/>
+  <path d="M620 231 H685" class="line"/>
+  <path d="M940 231 H1005" class="line"/>
+  <path d="M1260 231 H1325" class="lineGreen"/>
+
+  <rect x="920" y="420" width="265" height="140" class="green"/>
+  <text x="1052" y="465" text-anchor="middle" class="head">Staging</text>
+  <text x="1052" y="502" text-anchor="middle" class="body">Pull exact SHA image</text>
+  <text x="1052" y="530" text-anchor="middle" class="body">Health check passed</text>
+
+  <rect x="1275" y="420" width="265" height="140" class="green"/>
+  <text x="1407" y="465" text-anchor="middle" class="head">Production simulation</text>
+  <text x="1407" y="502" text-anchor="middle" class="body">Runner-local only</text>
+  <text x="1407" y="530" text-anchor="middle" class="body">No public host / gate unverified</text>
+
+  <path d="M1440 297 V365 H1052 V420" class="lineGreen"/>
+  <path d="M1185 490 H1275" class="lineGreen"/>
+
+  <rect x="215" y="650" width="325" height="140" class="amber"/>
+  <text x="377" y="695" text-anchor="middle" class="head">Failure simulation</text>
+  <text x="377" y="732" text-anchor="middle" class="body">New SHA marked unhealthy</text>
+  <text x="377" y="760" text-anchor="middle" class="body">Inside disposable runner</text>
+
+  <rect x="650" y="650" width="365" height="140" class="green"/>
+  <text x="832" y="695" text-anchor="middle" class="head">Rollback</text>
+  <text x="832" y="732" text-anchor="middle" class="body">Restore previous immutable SHA</text>
+  <text x="832" y="760" text-anchor="middle" class="body">Health restored in 12 seconds</text>
+
+  <rect x="1125" y="650" width="340" height="140" class="box"/>
+  <text x="1295" y="695" text-anchor="middle" class="head">Evidence</text>
+  <text x="1295" y="732" text-anchor="middle" class="body">Coverage and k6 artifacts</text>
+  <text x="1295" y="760" text-anchor="middle" class="body">Workflow logs and run links</text>
+
+  <path d="M1545 297 V600 H377 V650" class="lineAmber"/>
+  <path d="M540 720 H650" class="lineGreen"/>
+  <path d="M1015 720 H1125" class="line"/>
+  <text x="800" y="862" text-anchor="middle" class="note">All deploy and rollback containers in this lab run on isolated GitHub-hosted runners; no production service is contacted.</text>
+</svg>

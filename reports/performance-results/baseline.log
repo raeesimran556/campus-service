@@ -1,0 +1,146 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load-tests/baseline.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 8 max VUs, 1m0s max duration (incl. graceful stop):
+              * default: 8 looping VUs for 30s (gracefulStop: 30s)
+
+
+running (0m01.0s), 8/8 VUs, 72 complete and 0 interrupted iterations
+default   [   3% ] 8 VUs  01.0s/30s
+
+running (0m02.0s), 8/8 VUs, 144 complete and 0 interrupted iterations
+default   [   7% ] 8 VUs  02.0s/30s
+
+running (0m03.0s), 8/8 VUs, 220 complete and 0 interrupted iterations
+default   [  10% ] 8 VUs  03.0s/30s
+
+running (0m04.0s), 8/8 VUs, 296 complete and 0 interrupted iterations
+default   [  13% ] 8 VUs  04.0s/30s
+
+running (0m05.0s), 8/8 VUs, 374 complete and 0 interrupted iterations
+default   [  17% ] 8 VUs  05.0s/30s
+
+running (0m06.0s), 8/8 VUs, 448 complete and 0 interrupted iterations
+default   [  20% ] 8 VUs  06.0s/30s
+
+running (0m07.0s), 8/8 VUs, 526 complete and 0 interrupted iterations
+default   [  23% ] 8 VUs  07.0s/30s
+
+running (0m08.0s), 8/8 VUs, 600 complete and 0 interrupted iterations
+default   [  27% ] 8 VUs  08.0s/30s
+
+running (0m09.0s), 8/8 VUs, 680 complete and 0 interrupted iterations
+default   [  30% ] 8 VUs  09.0s/30s
+
+running (0m10.0s), 8/8 VUs, 752 complete and 0 interrupted iterations
+default   [  33% ] 8 VUs  10.0s/30s
+
+running (0m11.0s), 8/8 VUs, 832 complete and 0 interrupted iterations
+default   [  37% ] 8 VUs  11.0s/30s
+
+running (0m12.0s), 8/8 VUs, 912 complete and 0 interrupted iterations
+default   [  40% ] 8 VUs  12.0s/30s
+
+running (0m13.0s), 8/8 VUs, 986 complete and 0 interrupted iterations
+default   [  43% ] 8 VUs  13.0s/30s
+
+running (0m14.0s), 8/8 VUs, 1064 complete and 0 interrupted iterations
+default   [  47% ] 8 VUs  14.0s/30s
+
+running (0m15.0s), 8/8 VUs, 1144 complete and 0 interrupted iterations
+default   [  50% ] 8 VUs  15.0s/30s
+
+running (0m16.0s), 8/8 VUs, 1216 complete and 0 interrupted iterations
+default   [  53% ] 8 VUs  16.0s/30s
+
+running (0m17.0s), 8/8 VUs, 1288 complete and 0 interrupted iterations
+default   [  57% ] 8 VUs  17.0s/30s
+
+running (0m18.0s), 8/8 VUs, 1363 complete and 0 interrupted iterations
+default   [  60% ] 8 VUs  18.0s/30s
+
+running (0m19.0s), 8/8 VUs, 1440 complete and 0 interrupted iterations
+default   [  63% ] 8 VUs  19.0s/30s
+
+running (0m20.0s), 8/8 VUs, 1515 complete and 0 interrupted iterations
+default   [  67% ] 8 VUs  20.0s/30s
+
+running (0m21.0s), 8/8 VUs, 1592 complete and 0 interrupted iterations
+default   [  70% ] 8 VUs  21.0s/30s
+
+running (0m22.0s), 8/8 VUs, 1672 complete and 0 interrupted iterations
+default   [  73% ] 8 VUs  22.0s/30s
+
+running (0m23.0s), 8/8 VUs, 1745 complete and 0 interrupted iterations
+default   [  77% ] 8 VUs  23.0s/30s
+
+running (0m24.0s), 8/8 VUs, 1824 complete and 0 interrupted iterations
+default   [  80% ] 8 VUs  24.0s/30s
+
+running (0m25.0s), 8/8 VUs, 1904 complete and 0 interrupted iterations
+default   [  83% ] 8 VUs  25.0s/30s
+
+running (0m26.0s), 8/8 VUs, 1978 complete and 0 interrupted iterations
+default   [  87% ] 8 VUs  26.0s/30s
+
+running (0m27.0s), 8/8 VUs, 2056 complete and 0 interrupted iterations
+default   [  90% ] 8 VUs  27.0s/30s
+
+running (0m28.0s), 8/8 VUs, 2132 complete and 0 interrupted iterations
+default   [  93% ] 8 VUs  28.0s/30s
+
+running (0m29.0s), 8/8 VUs, 2208 complete and 0 interrupted iterations
+default   [  97% ] 8 VUs  29.0s/30s
+
+running (0m30.0s), 8/8 VUs, 2285 complete and 0 interrupted iterations
+default   [ 100% ] 8 VUs  30.0s/30s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=4.45ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4586    152.375463/s
+    checks_succeeded...: 100.00% 4586 out of 4586
+    checks_failed......: 0.00%   0 out of 4586
+
+    ✓ health is 200
+    ✓ catalog is 200
+
+    HTTP
+    http_req_duration..............: avg=1.62ms   min=0s       med=1.13ms   max=40.62ms  p(90)=3.13ms   p(95)=4.45ms  
+      { expected_response:true }...: avg=1.62ms   min=0s       med=1.13ms   max=40.62ms  p(90)=3.13ms   p(95)=4.45ms  
+    http_req_failed................: 0.00%  0 out of 4586
+    http_reqs......................: 4586   152.375463/s
+
+    EXECUTION
+    iteration_duration.............: avg=104.82ms min=100.03ms med=103.85ms max=149.28ms p(90)=108.71ms p(95)=110.77ms
+    iterations.....................: 2293   76.187732/s
+    vus............................: 8      min=8         max=8
+    vus_max........................: 8      min=8         max=8
+
+    NETWORK
+    data_received..................: 1.7 MB 56 kB/s
+    data_sent......................: 362 kB 12 kB/s
+
+
+
+
+running (0m30.1s), 0/8 VUs, 2293 complete and 0 interrupted iterations
+default ✓ [ 100% ] 8 VUs  30s

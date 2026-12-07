@@ -17,6 +17,8 @@ flowchart LR
   Manual[Manual rollback dispatch with full SHA] --> Rollback[Staging image rollback simulation]
 ```
 
+![Rendered pipeline architecture](reports/pipeline-architecture.svg)
+
 ## Implemented workflows
 
 - `.github/workflows/ci.yml` (`Campus Service CI/CD Lab`) runs on push to `main`, pull requests to `main`, and manual dispatch. Matrix tests use Node 22 and 24. The job installs dependencies from the lock file, runs syntax checks and built-in Node tests, enforces 80% line coverage for `app.js`, and uploads text coverage evidence. Later jobs use BuildKit's GitHub Actions cache, verify the built image runs as a non-root UID, perform `/health` smoke testing, and run the short k6 profile against an isolated container. Workflow concurrency cancels superseded work on the same ref.
