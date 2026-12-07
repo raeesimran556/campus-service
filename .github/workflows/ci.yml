@@ -81,6 +81,7 @@ jobs:
         run: |
           mkdir -p load-test-results
           docker run --rm --add-host host.docker.internal:host-gateway \
+            --user "$(id -u):$(id -g)" \
             -v "$PWD/load-tests:/scripts:ro" -v "$PWD/load-test-results:/results" \
             grafana/k6:latest run -e BASE_URL=http://host.docker.internal:3000 \
             --summary-export=/results/summary.json /scripts/ci-load-test.js

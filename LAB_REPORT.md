@@ -68,7 +68,7 @@ The new Dockerfile uses the official Node Alpine image, copies only required fil
 
 ## Lab 5 — Load testing
 
-Five k6 scripts define baseline (8 VUs/30 seconds), staged stress, spike, soak (10 VUs/5 minutes), and CI (5 VUs/45 seconds). Each calls at least two endpoints and the scripts use a 500 ms P95 / 1% error threshold where applicable. **No load test has been executed.** k6 is not installed, and Docker cannot run in this environment. Consequently requests/second, average/P95 latency, error rate, breaking point, and before/after optimization are unknown. No bottleneck or optimization claim is made; comparison tables are intentionally left as not measured rather than fabricated.
+Five k6 scripts define baseline (8 VUs/30 seconds), staged stress, spike, soak (10 VUs/5 minutes), and CI (5 VUs/45 seconds). Each calls at least two endpoints and the scripts use a 500 ms P95 / 1% error threshold where applicable. The first GitHub CI run measured the short profile on an isolated container: 5 VUs, 45 seconds, average 0.31022 ms, P95 0.55439 ms, 13,863.73 requests/second, and 0% errors. The measurements are recorded in `reports/performance-results/ci-load-test-2026-12-07.txt` and linked in the [workflow run](https://github.com/raeesimran556/campus-service/actions/runs/47798527024). This is not the requested baseline/stress/spike/soak comparison. Local k6 and Docker were unavailable; a dedicated run of those four profiles and a before/after optimization comparison remain outstanding.
 
 **Answers:** Baseline measures expected traffic; stress increases load to explore limits; spike jumps suddenly; soak sustains moderate load to reveal long-running issues. P95 describes the slower tail experienced by 5% of requests and is less hidden by very fast responses than an average. Production load may degrade real service for users, so tests here target an isolated local container. No bottleneck has yet been observed, therefore no performance fix is claimed.
 
@@ -78,6 +78,7 @@ Five k6 scripts define baseline (8 VUs/30 seconds), staged stress, spike, soak (
 | Stress | 10→50 / 105s | Not measured | Not measured | Not measured | Not measured | Not run |
 | Spike | 5→60 / 50s | Not measured | Not measured | Not measured | Not measured | Not run |
 | Soak | 10 / 5m | Not measured | Not measured | Not measured | Not measured | Not run |
+| CI short profile | 5 / 45s | 0.31022 ms | 0.55439 ms | 13,863.73 | 0.00% | Passed |
 | Optimization comparison | Like-for-like | Not measured | Not measured | Not measured | Not measured | No bottleneck measured |
 
 ## Lab 6 — Secrets, environments, and deployment
@@ -154,7 +155,7 @@ The local Campus Service API, tests, coverage threshold, container definition, w
 - New changes remain local and uncommitted; no final documentation PR exists.
 - No screenshots were captured (0 total); no fabricated images are included.
 - Docker engine unavailable, so image and container tasks are unverified.
-- k6 unavailable, so no performance/load measurements or optimization comparison exists.
+- Full baseline/stress/spike/soak tests and optimization comparison are unmeasured; only the short CI load profile has been measured.
 - New GitHub workflows have not run; no new PRs or green/red checks were created.
 - Branch protection, repository/environment secrets, variables, reviewer gates, credential scan, and fork test are not configured or verified.
 - No GHCR package, real staging/production hosting, deployment approval, or measured rollback exists.
