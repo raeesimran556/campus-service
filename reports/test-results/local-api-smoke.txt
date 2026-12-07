@@ -1,0 +1,4 @@
+GET / -> Campus Service
+GET /health -> ok
+GET /api/services -> 3 services
+GET /api/services/library -> Library

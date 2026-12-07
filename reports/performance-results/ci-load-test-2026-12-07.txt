@@ -1,0 +1,11 @@
+Source: GitHub Actions run https://github.com/raeesimran556/campus-service/actions/runs/47798527024
+Workflow: Campus Service CI; PR #2; commit edf165ad7ae704e51dd4b97b2e8907b8720e08f6
+Scenario: short CI profile (5 virtual users, 45 seconds)
+Target: isolated Docker container; GET /health and GET /api/services
+Outcome: thresholds passed; 0 failed requests (0.00%); 623,880 HTTP requests total
+Average response time: 0.31022 ms
+P95 response time: 0.55439 ms
+Requests per second: 13,863.729135
+Checks: 623,880/623,880 successful (100%)
+
+Important: this is a short CI performance test, not the requested 8-VU/30-second baseline, stress, spike, or soak comparison. The first run passed, but k6 could not write the JSON summary because the container user lacked permission on the mounted artifact directory. A workflow update changes the container UID/GID to the runner user so the next run can upload the summary artifact.
