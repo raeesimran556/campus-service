@@ -1,0 +1,49 @@
+Mutation detected: test command failed as expected.
+Exit code: 1
+
+> campus-service@1.0.0 test:coverage
+> node --experimental-test-coverage --test app.test.js --test-coverage-include=app.js --test-coverage-lines=80
+
+✔ original add helper remains compatible (2.2304ms)
+✖ catalog has three campus services and finds a valid identifier (0.7003ms)
+✔ getService handles empty, missing and non-string inputs (0.2427ms)
+✖ HTTP endpoints return health, catalog, details and error responses (153.1205ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 338.2653
+ℹ start of coverage report
+ℹ ------------------------------------------------------------
+ℹ file      | line % | branch % | funcs % | uncovered lines
+ℹ ------------------------------------------------------------
+ℹ app.js    |  83.93 |    75.00 |   83.33 | 39-40 44-46 51-54
+ℹ ------------------------------------------------------------
+ℹ all files |  83.93 |    75.00 |   83.33 | 
+ℹ ------------------------------------------------------------
+ℹ end of coverage report
+
+✖ failing tests:
+
+test at app.test.js:15:1
+✖ catalog has three campus services and finds a valid identifier (0.7003ms)
+  TypeError: Cannot read properties of null (reading 'name')
+      at TestContext.<anonymous> (C:\Users\raees\Documents\Codex\2026-12-07\do-x20\campus-service\app.test.js:17:37)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at app.test.js:27:1
+✖ HTTP endpoints return health, catalog, details and error responses (153.1205ms)
+  TypeError: Cannot read properties of undefined (reading 'id')
+      at TestContext.<anonymous> (C:\Users\raees\Documents\Codex\2026-12-07\do-x20\campus-service\app.test.js:42:44)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+

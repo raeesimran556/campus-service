@@ -1,0 +1,94 @@
+name: Campus Service CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - name: Run tests and create coverage evidence
+        run: |
+          mkdir -p coverage
+          npm run test:coverage 2>&1 | tee coverage/coverage.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-node-${{ matrix.node }}
+          path: coverage/coverage.txt
+          if-no-files-found: warn
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          tags: campus-service:ci
+          load: true
+      - name: Container smoke test
+        shell: bash
+        run: |
+          docker run -d --rm --name campus-service -p 3000:3000 campus-service:ci
+          trap 'docker stop campus-service >/dev/null 2>&1 || true' EXIT
+          for attempt in {1..20}; do
+            if curl --fail http://127.0.0.1:3000/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs campus-service
+          exit 1
+  load-test:
+    needs: docker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build isolated test image
+        run: docker build -t campus-service:ci .
+      - name: Start isolated application container
+        run: docker run -d --rm --name campus-load -p 3000:3000 campus-service:ci
+      - name: Wait for health endpoint
+        run: |
+          for attempt in {1..20}; do
+            curl --fail http://127.0.0.1:3000/health && exit 0
+            sleep 1
+          done
+          docker logs campus-load
+          exit 1
+      - name: Run short k6 performance check
+        run: |
+          mkdir -p load-test-results
+          docker run --rm --add-host host.docker.internal:host-gateway \
+            -v "$PWD/load-tests:/scripts:ro" -v "$PWD/load-test-results:/results" \
+            grafana/k6:latest run -e BASE_URL=http://host.docker.internal:3000 \
+            --summary-export=/results/summary.json /scripts/ci-load-test.js
+      - if: always()
+        run: docker stop campus-load >/dev/null 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: load-test-results
+          path: load-test-results/
+          if-no-files-found: warn
