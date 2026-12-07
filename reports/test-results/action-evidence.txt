@@ -1,0 +1,40 @@
+GITHUB ACTIONS EVIDENCE — 7 December 2026
+Repository: https://github.com/raeesimran556/campus-service
+
+Historical failing CI:
+  Run 41232138451 — Demonstrate failing CI test (failure retained in history).
+
+PR #2 CI:
+  Run 47798527024 — initial full CI passed; first k6 result directory lacked write permission.
+  Run 47799360038 — Node 22/24, Docker, and k6 passed; coverage and load artifacts uploaded.
+  Load-test artifact ID: 16050167578.
+  Coverage artifact IDs: 16049782928 and 16048599653.
+  CI k6: 5 VUs / 45 s; avg 0.15753 ms; P95 0.30202 ms; 26,564.85 req/s; 0% errors.
+
+PR #3 workflow hardening:
+  Run 47803319427 — Node 22/24, Docker build/smoke/non-root check, and isolated k6 passed.
+
+PR #4 rollback history fix:
+  Run 47804568518 — Node 22/24, Docker build/smoke/non-root check, and isolated k6 passed.
+  Main full CI run 47805026606 — all required jobs passed.
+
+Publishing and deployment on commit 7a81205a9c4e0ba9e7474351e0d15a6e717fd460:
+  Publish run 47805403151 — passed; published `latest` and full SHA image tags.
+  Deployment run 47805485244 — staging and production simulations passed health checks.
+
+Rollback:
+  Run 47804288329 — first attempt failed because a depth-one checkout had no HEAD^.
+  Run 47805485281 — successful unhealthy-image simulation and recovery.
+  Restored prior image 61290853a546e1d1adf9e40715a7afba8291cfa6.
+  Recovery to passing /health endpoint: 12 seconds.
+  Rollback artifact ID: 16052839259.
+
+Merged pull requests:
+  #1 — historical merge commit.
+  #2 — squash merge.
+  #3 — rebase merge.
+  #4 — rebase merge.
+
+These deployment/rollback runs used disposable GitHub-hosted runners. No public
+host was contacted. The repository's branch-protection settings could not be
+read through the connected GitHub API (HTTP 403).

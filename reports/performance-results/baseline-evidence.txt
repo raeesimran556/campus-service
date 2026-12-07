@@ -1,0 +1,38 @@
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=4.45ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4586    152.375463/s
+    checks_succeeded...: 100.00% 4586 out of 4586
+    checks_failed......: 0.00%   0 out of 4586
+
+    ✓ health is 200
+    ✓ catalog is 200
+
+    HTTP
+    http_req_duration..............: avg=1.62ms   min=0s       med=1.13ms   max=40.62ms  p(90)=3.13ms   p(95)=4.45ms  
+      { expected_response:true }...: avg=1.62ms   min=0s       med=1.13ms   max=40.62ms  p(90)=3.13ms   p(95)=4.45ms  
+    http_req_failed................: 0.00%  0 out of 4586
+    http_reqs......................: 4586   152.375463/s
+
+    EXECUTION
+    iteration_duration.............: avg=104.82ms min=100.03ms med=103.85ms max=149.28ms p(90)=108.71ms p(95)=110.77ms
+    iterations.....................: 2293   76.187732/s
+    vus............................: 8      min=8         max=8
+    vus_max........................: 8      min=8         max=8
+
+    NETWORK
+    data_received..................: 1.7 MB 56 kB/s
+    data_sent......................: 362 kB 12 kB/s
+
+
+
+
+running (0m30.1s), 0/8 VUs, 2293 complete and 0 interrupted iterations
+default ✓ [ 100% ] 8 VUs  30s

@@ -6,3 +6,4 @@ coverage/
 reports/test-results/*.json
 load-tests/results/
 *.log
+!reports/performance-results/*.log
